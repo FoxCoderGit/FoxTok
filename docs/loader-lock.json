@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/JingMatrix/LSPatch",
+  "commit": "4d573639e4192c33afb3f1b76b16fc248dbeb830",
+  "tag": "canary-492",
+  "version": "1.2",
+  "prerelease": true,
+  "patcher": { "name": "lspatch-v1.2-492-release.jar", "sha256": "576e6ef5a9023b0ab585ef1427a10fd12c15dbb89e1483a6234e821d9163cb41" },
+  "manager": { "name": "manager-v1.2-492-release.apk", "sha256": "a587e6f0bba43ff689a0afa40adffdc43c25d976111d1da26bbd5840a672c2fa" }
+}

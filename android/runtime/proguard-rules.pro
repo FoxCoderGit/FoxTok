@@ -1,0 +1,2 @@
+-keep class dev.foxtok.runtime.** { *; }
+-repackageclasses dev.foxtok.runtime.internal

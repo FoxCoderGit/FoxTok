@@ -1,0 +1,9 @@
+# Embedded loader cache recovery
+
+Observed during Android 16 emulator QA: a host QEMU access violation interrupted extraction. The pinned upstream `LocalApplicationService` then accepted an existing zero-byte cached module because it checks only `Files.exists`. The module was skipped and the native FoxTok activity could not be found. The same issue is possible for interrupted original-core extraction.
+
+Upstream examined at JingMatrix/LSPatch commit `4d573639e4192c33afb3f1b76b16fc248dbeb830`, files `patch-loader/.../service/LocalApplicationService.java` and `patch-loader/.../loader/LSPApplication.java`. The upstream binary is unchanged.
+
+The single-APK packager adds an independently authored `SafeComponentFactory` in a separate outer DEX. Before initializing upstream's unchanged factory, it prepares only the exact two cache paths derived from the signed APK entries' CRCs. It verifies the embedded hashes from signed outer metadata, streams extraction to temporary files, fsyncs and atomically replaces targets. A file lock serializes processes. Module hashes are checked on every launch; original-core hashes use a file/source fingerprint proof and are checked again by the host verifier. Executable cache files become read-only. Paths must remain inside this app's canonical cache directory. There is no recursive deletion and no contact with account/settings/draft storage.
+
+`tools/build-safe-loader.py` runs JVM regressions for first extraction, zero-byte cache recovery, equal-size corruption, invalid embedded hashes and preservation of a separate settings fixture. The wrapper's startup path was then verified on Android 16: native settings opened, runtime 22/API2 loaded and all twelve in-process model/framework checks passed. An initial wrapper experiment attempted to reference a class removed by upstream's R8; that experiment was rejected and is not included in FoxTok 0.2.2. The final wrapper needs no additional hidden-API helper.
