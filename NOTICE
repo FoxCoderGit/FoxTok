@@ -1,0 +1,19 @@
+FoxTok
+Copyright (c) 2026 FoxCoderGit
+
+The FoxTok source code in this repository is licensed under the MIT License;
+see the LICENSE file.
+
+Third-party components are not covered by the MIT License and remain under
+their own terms, including:
+
+- Gradle Wrapper scripts (android/gradlew, android/gradlew.bat) and the
+  Gradle, Android Gradle Plugin, Kotlin, AndroidX and Xposed API components
+  used at build time: Apache License 2.0 (see LICENSES/Apache-2.0.txt).
+- LSPatch (external packaging tool, not included in this repository):
+  GNU General Public License v3.0.
+- Other build-time and test dependencies: see third-party/README.md.
+
+TikTok is a trademark of its respective owner. This project is not affiliated
+with TikTok or ByteDance, and no TikTok application, code or assets are
+included in or distributed with this repository.
